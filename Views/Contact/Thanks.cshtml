@@ -1,0 +1,51 @@
+@{
+    var message = TempData["ContactSuccess"] as string;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Thank You</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+            <div class="container-xl">
+
+                <a class="navbar-brand" href="/Pie/List">
+                    Bethany's Pie Shop
+                </a>
+
+                <div class="navbar-nav">
+                    <a href="/Pie/List" class="nav-link">Pies</a>
+                    <a href="/Contact/Index" class="nav-link">Contact</a>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mt-5 pt-5">
+
+        <h1>Thank You!</h1>
+
+        <p>
+            @(message ?? "Thank you for contacting us.")
+        </p>
+
+        <a href="/Pie/List" class="btn btn-primary">
+            Back to Pies
+        </a>
+
+    </main>
+
+</body>
+</html>

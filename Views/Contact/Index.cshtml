@@ -1,0 +1,108 @@
+@model DessertWeb.Models.Contact
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Contact Us</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+            <div class="container-xl">
+
+                <a class="navbar-brand" href="/Pie/List">
+                    Bethany's Pie Shop
+                </a>
+
+                <div class="navbar-nav">
+                    <a href="/Pie/List" class="nav-link">Pies</a>
+                    <a href="/Contact/Index" class="nav-link">Contact</a>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mt-5 pt-5">
+
+        <h1>Contact Us</h1>
+
+        <form asp-controller="Contact"
+              asp-action="Submit"
+              method="post">
+
+            <!-- Validation Summary -->
+            <div asp-validation-summary="All"
+                 class="text-danger">
+            </div>
+
+            <!-- Name -->
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+
+                <input asp-for="Name"
+                       class="form-control" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+
+                <input asp-for="Email"
+                       class="form-control" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <!-- Subject -->
+            <div class="mb-3">
+                <label asp-for="Subject" class="form-label"></label>
+
+                <input asp-for="Subject"
+                       class="form-control" />
+
+                <span asp-validation-for="Subject"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <!-- Message -->
+            <div class="mb-3">
+                <label asp-for="Message" class="form-label"></label>
+
+                <textarea asp-for="Message"
+                          class="form-control">
+                </textarea>
+
+                <span asp-validation-for="Message"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Submit
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
